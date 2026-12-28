@@ -68,7 +68,7 @@ Owners Plugins is a Progressive Web App (PWA) designed to stream your favorite T
 3. Choose one of the following methods:
    - **Upload File**: Select a local `.m3u`, `.json`, or `.txt` file.
    - **Load URL**: Paste a direct link to a playlist.
-   - **Repo Browser**: Select `TV` or `Webcams`, choose `Categories`, `Countries`, or `All Channels`, and click **Load List**.
+   - **Repo Browser**: Select `TV`, `Webcams` or `Radio`, choose `Categories`, `Countries`, or `All Channels`, and click **Load List**.
 4. Select a channel from the sidebar to start streaming.
 
 ---

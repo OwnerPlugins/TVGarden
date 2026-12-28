@@ -1,9 +1,23 @@
-#, fuzzy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TVGarden 3.1\n"
+"Language-Team: lululla [ekekaz@gmail.com]\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 msgid "%d favorite channels"
 msgstr ""
 
 msgid "%d favorites"
+msgstr ""
+
+msgid ""
+"%s\n"
+"\n"
+"Restart Enigma2 now for changes to take effect."
 msgstr ""
 
 msgid "(%d YouTube)"
@@ -108,6 +122,14 @@ msgstr ""
 msgid "=== Update Settings ==="
 msgstr ""
 
+msgid ""
+"A new version is available!\n"
+"\n"
+"Update now?\n"
+"\n"
+"(Recommended to backup first)"
+msgstr ""
+
 msgid "About"
 msgstr ""
 
@@ -163,6 +185,12 @@ msgid "Browse channels by category"
 msgstr ""
 
 msgid "Browse channels by country"
+msgstr ""
+
+msgid "Browse radio stations by category"
+msgstr ""
+
+msgid "Browse radio stations by country"
 msgstr ""
 
 msgid "Browse webcams by category"
@@ -336,6 +364,16 @@ msgstr ""
 msgid "Export ALL Database (Single File)"
 msgstr ""
 
+msgid ""
+"Export ALL channels from TV Garden database?\n"
+"This may take some time."
+msgstr ""
+
+msgid ""
+"Export ALL channels with multi-file structure?\n"
+"This will create smaller bouquet files for better performance."
+msgstr ""
+
 msgid "Export Current View"
 msgstr ""
 
@@ -400,6 +438,9 @@ msgid "GStreamer"
 msgstr ""
 
 msgid "Hierarchical export completed!"
+msgstr ""
+
+msgid "Include Radio in Search"
 msgstr ""
 
 msgid "Info"
@@ -558,6 +599,15 @@ msgstr ""
 msgid "Press OK to view logs"
 msgstr ""
 
+msgid "Radio"
+msgstr ""
+
+msgid "Radio by Category"
+msgstr ""
+
+msgid "Radio by Country"
+msgstr ""
+
 msgid "Ready - %d channels"
 msgstr ""
 
@@ -565,6 +615,11 @@ msgid "Refresh"
 msgstr ""
 
 msgid "Refresh Method"
+msgstr ""
+
+msgid ""
+"Refresh completed!\n"
+"Loaded %d countries"
 msgstr ""
 
 msgid "Refresh failed"
@@ -670,6 +725,9 @@ msgid "TV Garden Logs"
 msgstr ""
 
 msgid "TV Garden Settings"
+msgstr ""
+
+msgid "TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"
 msgstr ""
 
 msgid "Top"

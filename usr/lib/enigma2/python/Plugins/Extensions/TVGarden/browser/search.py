@@ -43,6 +43,7 @@ SEARCH_MEDIA_TYPES = ("tv", "webcams")
 MEDIA_LABELS = {
     "tv": "TV",
     "webcams": "WEB",
+    "radio": "RADIO",
 }
 
 
@@ -125,6 +126,7 @@ class SearchBrowser(BaseBrowser):
         self["menu"] = MenuList([])
         self["status"] = StaticText(_("Press GREEN for keyboard..."))
         self["key_red"] = StaticText(_("Back"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Keyboard"))
         self["key_yellow"] = StaticText(_("Favorite"))
         self["key_blue"] = StaticText(_("Clear"))
@@ -266,7 +268,11 @@ class SearchBrowser(BaseBrowser):
         force_refresh = get_config().get("force_refresh_browsing", False)
         temp_channels = []
         try:
-            for media_type in SEARCH_MEDIA_TYPES:
+            media_types = SEARCH_MEDIA_TYPES
+            # Radio is optional: its list is large (26,000+ stations)
+            if get_config().get("search_radio", False):
+                media_types += ("radio",)
+            for media_type in media_types:
                 if self._cancel_loading:
                     break
                 temp_channels.extend(
@@ -435,6 +441,7 @@ class SearchBrowser(BaseBrowser):
         skipped_by_limit = 0
         tv_count = 0
         web_count = 0
+        radio_count = 0
 
         for idx, channel in enumerate(self.search_results):
             if max_channels > 0:
@@ -467,6 +474,8 @@ class SearchBrowser(BaseBrowser):
                 tv_count += 1
             elif media_type == "webcams":
                 web_count += 1
+            elif media_type == "radio":
+                radio_count += 1
 
             # Display name con prefisso [TV] / [WEB]
             extra_info = []
@@ -514,8 +523,11 @@ class SearchBrowser(BaseBrowser):
             status_text = _("Found %d channels") % valid_count
 
         # [TVGarden patch] Info su TV vs Webcams
-        if tv_count or web_count:
-            status_text += " [TV: %d / WEB: %d]" % (tv_count, web_count)
+        if tv_count or web_count or radio_count:
+            counts = "TV: %d / WEB: %d" % (tv_count, web_count)
+            if radio_count:
+                counts += " / RADIO: %d" % radio_count
+            status_text += " [%s]" % counts
 
         if youtube_count > 0:
             status_text += " " + _("(%d YouTube)") % youtube_count
@@ -538,10 +550,11 @@ class SearchBrowser(BaseBrowser):
                 self.search_query)
 
         log.info(
-            "Final: %d playable (TV:%d WEB:%d), %d YouTube, %d without stream, %d limited by config" %
+            "Final: %d playable (TV:%d WEB:%d RADIO:%d), %d YouTube, %d without stream, %d limited by config" %
             (valid_count,
              tv_count,
              web_count,
+             radio_count,
              youtube_count,
              problematic_count,
              skipped_by_limit),

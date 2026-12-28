@@ -58,6 +58,7 @@ try:
         get_categories_url,
         get_all_channels_url,
         CATEGORIES_FALLBACK,
+        RADIO_CATEGORIES_FALLBACK,
         log
     )
 except ImportError as e:
@@ -67,6 +68,7 @@ except ImportError as e:
         print("[%s] [%s] TVGarden: %s" % (level, module, message))
 
     CATEGORIES_FALLBACK = [{'id': 'all', 'name': 'All'}]
+    RADIO_CATEGORIES_FALLBACK = [{'id': 'pop', 'name': 'Pop'}]
 
     def get_metadata_url(media_type="tv"):
         return "https://raw.githubusercontent.com/OwnerPlugins/famelack-data/refs/heads/main/%s/raw/countries_metadata.json" % media_type
@@ -427,6 +429,9 @@ class CacheManager:
                 if isinstance(item, dict) and item.get(
                         'name', '').endswith('.json'):
                     category_id = item['name'].replace('.json', '')
+                    # Full radio list: too heavy for receivers
+                    if media_type == 'radio' and category_id == 'all':
+                        continue
                     name = category_id.replace(
                         '-',
                         ' ').replace(
@@ -466,6 +471,8 @@ class CacheManager:
             log.warning(
                 "Using minimal fallback for %s categories" % media_type,
                 module="Cache")
+            if media_type == 'radio':
+                return list(RADIO_CATEGORIES_FALLBACK)
             return list(CATEGORIES_FALLBACK)
 
     # ============================================================

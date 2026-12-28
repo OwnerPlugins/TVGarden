@@ -33,4 +33,6 @@
     <convert type="ServiceName">Name</convert>
   </widget>
   <widget source="session.VideoPicture" render="Pig" position="1326,254" zPosition="20" size="548,311" backgroundColor="#ff000000" transparent="0" />
+  <!-- Donation text -->
+  <widget source="donate" render="Label" position="1134,590" size="740,130" font="Regular;32" halign="left" valign="center" foregroundColor="#ffff00" backgroundColor="#181b2e" transparent="1" zPosition="5" />
 </screen>

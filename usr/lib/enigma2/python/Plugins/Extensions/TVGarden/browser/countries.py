@@ -22,7 +22,7 @@ from Components.ActionMap import ActionMap
 from .. import _, PLUGIN_VERSION
 from .base import BaseBrowser
 from .channels import ChannelsBrowser
-from ..helpers import log, get_flag_url, timer_connect
+from ..helpers import MEDIA_TITLES, log, get_flag_url, timer_connect
 from ..utils.cache import CacheManager, open_url
 from ..utils.config import PluginConfig, get_config
 
@@ -100,7 +100,7 @@ class CountriesBrowser(BaseBrowser):
                  self.media_type, module="Countries")
 
         # [TVGarden patch] Titolo dinamico in base al media_type
-        title_label = "Webcams" if self.media_type == "webcams" else "TV Garden"
+        title_label = MEDIA_TITLES.get(self.media_type, "TV Garden")
 
         self["menu"] = MenuList([], enableWrapAround=True)
         self["menu"].onSelectionChanged.append(self.onSelectionChanged)

@@ -16,6 +16,7 @@
 #  • Global: 150+ countries with flags                    #
 #  • Content: 29 categories, 50,000+ channels             #
 #  • Webcams: separate source (countries + categories)    #
+#  • Radio: separate source (countries + genres)          #
 #  • Caching: Smart TTL + gzip compression                #
 #  • Player: Advanced with channel zapping                #
 #  • Favorites: Export to Enigma2 bouquets                #
@@ -29,6 +30,7 @@
 #  [TVGarden patch] Aggiunto supporto multi-sorgente:     #
 #  - TV (default)                                         #
 #  - Webcams                                              #
+#  - Radio                                                #
 #  Le sorgenti sono definite in helpers.VALID_MEDIA       #
 #  e le categorie vengono lette dinamicamente dalla       #
 #  GitHub API (nessuna lista hardcoded).                  #
@@ -130,6 +132,8 @@ class TVGardenMain(Screen):
             (_("Browse by Category"), "categories", _("Browse channels by category")),
             (_("Webcams by Country"), "webcams_countries", _("Browse webcams by country")),
             (_("Webcams by Category"), "webcams_categories", _("Browse webcams by category")),
+            (_("Radio by Country"), "radio_countries", _("Browse radio stations by country")),
+            (_("Radio by Category"), "radio_categories", _("Browse radio stations by category")),
             (_("Favorites"), "favorites", _("Your favorite channels")),
             (_("Search"), "search", _("Search channels by name")),
             (_("Settings"), "settings", _("Plugin settings and configuration")),
@@ -139,6 +143,7 @@ class TVGardenMain(Screen):
 
         self["menu"] = MenuList(self.menu_items)
         self["key_red"] = StaticText(_("Exit"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Select"))
         self["key_yellow"] = StaticText(_("Refresh"))
         self["key_blue"] = StaticText(_("Settings"))
@@ -181,6 +186,10 @@ class TVGardenMain(Screen):
                 self.session.open(CountriesBrowser, media_type="webcams")
             elif action == "webcams_categories":
                 self.session.open(CategoriesBrowser, media_type="webcams")
+            elif action == "radio_countries":
+                self.session.open(CountriesBrowser, media_type="radio")
+            elif action == "radio_categories":
+                self.session.open(CategoriesBrowser, media_type="radio")
             elif action == "favorites":
                 self.session.open(FavoritesBrowser)
             elif action == "search":

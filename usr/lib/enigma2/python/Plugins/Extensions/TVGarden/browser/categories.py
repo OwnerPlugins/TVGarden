@@ -16,7 +16,7 @@ from Components.ActionMap import ActionMap
 
 from .base import BaseBrowser
 from .channels import ChannelsBrowser
-from ..helpers import log
+from ..helpers import MEDIA_TITLES, log
 from ..utils.cache import CacheManager
 from ..utils.config import PluginConfig, get_config
 from .. import _, PLUGIN_VERSION
@@ -82,13 +82,14 @@ class CategoriesBrowser(BaseBrowser):
         self.categories = []  # [TVGarden patch] popolata dinamicamente
 
         # [TVGarden patch] Titolo dinamico in base al media_type
-        title_label = "Webcams" if self.media_type == "webcams" else "TV Garden"
+        title_label = MEDIA_TITLES.get(self.media_type, "TV Garden")
 
         self["menu"] = MenuList([])
         self['title'] = StaticText(
             "%s %s | by Lululla" % (title_label, PLUGIN_VERSION))
         self["status"] = StaticText(_("Loading categories..."))
         self["key_red"] = StaticText(_("Back"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Select"))
         self["key_yellow"] = StaticText(_("Refresh"))
         self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions"], {
@@ -198,10 +199,6 @@ class CategoriesBrowser(BaseBrowser):
                 log.debug(
                     "Data received, type: %s" %
                     type(data), module="Categories")
-
-                data_str = str(data)
-                log.debug("Data sample: %s..." % data_str[:300] if len(
-                    data_str) > 300 else data_str, module="Categories")
 
                 # Extract channels
                 channels = []

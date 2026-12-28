@@ -97,6 +97,7 @@ class PluginConfig:
 
             # ============ SEARCH SETTINGS ============
             "search_max_results": 500,              # Max results in search
+            "search_radio": False,                  # Include radio stations in search
 
             # ============ DEBUG/DEVELOPMENT ============
             "debug_mode": False,                    # Enable debug mode

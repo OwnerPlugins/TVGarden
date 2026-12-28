@@ -87,6 +87,7 @@ class FavoritesBrowser(BaseBrowser):
             PLUGIN_VERSION)
         self["status"] = StaticText(_("Loading favorites..."))
         self["key_red"] = StaticText(_("Back"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Play"))
         self["key_yellow"] = StaticText(_("Options"))
         self["key_blue"] = StaticText(_("Export"))

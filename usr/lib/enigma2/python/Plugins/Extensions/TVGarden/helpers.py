@@ -154,8 +154,15 @@ REPO_BASE = "https://raw.githubusercontent.com/OwnerPlugins/famelack-data/main"
 
 # ============ MEDIA TYPE HANDLING ============
 # [TVGarden patch] Whitelist per media_type. Aggiungere qui eventuali
-# nuove sorgenti in futuro (es. "radio").
-VALID_MEDIA = ("tv", "webcams")
+# nuove sorgenti in futuro.
+VALID_MEDIA = ("tv", "webcams", "radio")
+
+# Titles shown by the browsers for each source
+MEDIA_TITLES = {
+    "tv": "TV Garden",
+    "webcams": "Webcams",
+    "radio": "Radio",
+}
 
 
 def _media_path(media_type):
@@ -216,6 +223,18 @@ def get_flag_url(country_code, size=80):
 # E la cache è vuota (es. primo avvio offline).
 CATEGORIES_FALLBACK = [
     {'id': 'all', 'name': 'All'},
+]
+
+# Radio: "all" is not offered (26,000+ stations, too heavy for receivers),
+# so the offline fallback lists the main genres instead.
+RADIO_CATEGORIES_FALLBACK = [
+    {'id': 'classical', 'name': 'Classical'},
+    {'id': 'hits', 'name': 'Hits'},
+    {'id': 'jazz', 'name': 'Jazz'},
+    {'id': 'news', 'name': 'News'},
+    {'id': 'pop', 'name': 'Pop'},
+    {'id': 'rock', 'name': 'Rock'},
+    {'id': 'talk', 'name': 'Talk'},
 ]
 
 

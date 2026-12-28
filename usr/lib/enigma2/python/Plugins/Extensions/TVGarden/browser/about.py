@@ -68,6 +68,7 @@ class TVGardenAbout(Screen):
         self["scrolltext"] = ScrollLabel()
         self["version"] = StaticText("")
         self["key_red"] = StaticText(_("Close"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["actions"] = ActionMap(["DirectionActions",
                                      "ColorActions",
                                      "OkCancelActions",

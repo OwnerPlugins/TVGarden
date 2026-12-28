@@ -169,6 +169,7 @@ class TVGardenSettings(ConfigListScreen, Screen):
             session=session,
             on_change=self.changedEntry)
         self["key_red"] = StaticText(_("Back"))
+        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Save"))
         self['title'] = StaticText(
             "TV Garden %s | by Lululla" %
@@ -431,6 +432,9 @@ class TVGardenSettings(ConfigListScreen, Screen):
             ],
             500
         )
+        self.cfg_search_radio = ConfigYesNo(
+            default=self.config.get("search_radio", False)
+        )
         # ========= EXPORT =========
         self.cfg_export_enabled = ConfigYesNo(
             default=self.config.get("export_enabled", True)
@@ -651,6 +655,10 @@ class TVGardenSettings(ConfigListScreen, Screen):
             getConfigListEntry(
                 _("Max Search Results"),
                 self.cfg_search_max_results))
+        self.list.append(
+            getConfigListEntry(
+                _("Include Radio in Search"),
+                self.cfg_search_radio))
 
         # ============ LOGGING SETTINGS ============
         section = _('=== Logging Settings ===')
@@ -777,6 +785,9 @@ class TVGardenSettings(ConfigListScreen, Screen):
                 config_data["search_max_results"] = int(val)
             except (ValueError, TypeError):
                 config_data["search_max_results"] = 500
+
+        if hasattr(self, 'cfg_search_radio'):
+            config_data["search_radio"] = self.cfg_search_radio.value
 
         # LOGGING SETTINGS
         if hasattr(self, 'cfg_log_level'):

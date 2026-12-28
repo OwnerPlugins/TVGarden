@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.1 (changes since v3.0)
+
+### Added
+- **Radio**: *Radio by Country* and *Radio by Category* in the main menu, read from `radio/raw/` of `famelack-data`. Stations can be played, zapped, added to favorites and exported (`userbouquet.tvgarden_radio_<name>.tv`).
+- **Include Radio in Search** setting (off by default: the full list has 26,000+ stations).
+- **Donation text** next to the Ko-fi and PayPal QR codes.
+- **Web app**: *Radio* added to the Repo Browser.
+
+### Fixed
+- **Translations restored**: the language files were missing from the repository since October, so the interface was always in English. The 20 supported languages are back, without the oversized corrupted entries.
+
 ## v3.0 (changes since v2.9)
 
 ### Fixed

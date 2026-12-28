@@ -109,7 +109,9 @@ class ChannelsBrowser(BaseBrowser):
         self.category_name = category_name
 
         # [TVGarden patch] Prefisso per il titolo in base al media_type
-        media_label = "Webcams" if self.media_type == "webcams" else "Channels"
+        media_label = {
+            "webcams": "Webcams", "radio": "Radio"}.get(
+            self.media_type, "Channels")
 
         title = ""
         if country_name:
@@ -534,6 +536,9 @@ class ChannelsBrowser(BaseBrowser):
                 # Do not overwrite the TV bouquet of the same country
                 display_name = "%s - %s" % (_("Webcams"), self.country_name)
                 safe_name = "webcams_%s" % safe_name
+            elif self.media_type == "radio":
+                display_name = "%s - %s" % (_("Radio"), self.country_name)
+                safe_name = "radio_%s" % safe_name
         elif self.category_name:
             base_name = self.category_name.split(
                 ' (')[0] if ' (' in self.category_name else self.category_name
@@ -543,6 +548,9 @@ class ChannelsBrowser(BaseBrowser):
             if self.media_type == "webcams":
                 display_name = "%s - %s" % (_("Webcams"), base_name)
                 safe_name = "webcams_%s" % safe_name
+            elif self.media_type == "radio":
+                display_name = "%s - %s" % (_("Radio"), base_name)
+                safe_name = "radio_%s" % safe_name
         else:
             display_name = _("Channels")
             safe_name = "channels"

@@ -10,7 +10,7 @@
   <br><br>
 
   <!-- Badge principali centrati -->
-  <a href="https://github.com/OwnerPlugins/TVGarden"><img src="https://img.shields.io/badge/Version-3.0-blue.svg" alt="Version"></a>
+  <a href="https://github.com/OwnerPlugins/TVGarden"><img src="https://img.shields.io/badge/Version-3.1-blue.svg" alt="Version"></a>
   <a href="https://www.enigma2.net"><img src="https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg" alt="Enigma2"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3%20only-blue.svg" alt="Python"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License"></a>
@@ -30,7 +30,7 @@
 
 <br>
 
-**Free IPTV channels and live webcams** for Enigma2 receivers: thousands of TV channels from **170+ countries**, browsable by country or category, plus **live webcams** from around the world. Featuring **smart caching**, **search across TV and webcams**, **YouTube playback via yt-dlp** and **native Enigma2 bouquet export**.
+**Free IPTV channels, radio stations and live webcams** for Enigma2 receivers: thousands of TV channels from **170+ countries**, browsable by country or category, plus **live webcams** from around the world. Featuring **smart caching**, **search across TV and webcams**, **YouTube playback via yt-dlp** and **native Enigma2 bouquet export**.
 
 ---
 
@@ -68,6 +68,7 @@
 ### 🌍 Content
 - **TV channels by country** (170+ countries, with flags) and **by category**
 - **Live webcams** by country or by category
+- **Radio stations** by country or by category (genre)
 - **Dynamic categories** - read from the data source, no hardcoded lists
 - **YouTube channels and webcams** - resolved with `yt-dlp` (no JavaScript runtime needed)
 
@@ -79,7 +80,7 @@
 - **Problematic streams filtered** - DASH / DRM (Widevine, PlayReady) entries are skipped on export
 
 ### 🔍 Search
-- **Unified search** across TV channels and webcams (`[TV]` / `[WEB]` / `[YT]` labels)
+- **Unified search** across TV channels and webcams, radio optional (`[TV]` / `[WEB]` / `[RADIO]` / `[YT]` labels)
 - **Virtual keyboard** (GREEN) or **number keys** (T9 style)
 - **Loads in the background** - the screen stays responsive while data loads
 
@@ -106,6 +107,7 @@
 |-----------|--------------|
 | **TV Channels** | About 6,800 (from 170+ countries; the data is updated regularly) |
 | **Webcams** | About 4,000 |
+| **Radio** | About 26,500 stations |
 | **Categories** | Read dynamically from the data source |
 | **Player Engines** | Auto (4097) / ExtePlayer3 (5002) / GStreamer (5001) |
 | **YouTube** | yt-dlp, `android_vr` client first (works without deno/node) |
@@ -204,6 +206,7 @@ They are stored in `/etc/enigma2/tvgarden/config.json`.
 | Setting | Values | Default |
 |---------|--------|---------|
 | Max Search Results | 10 - 5000, or All | 500 |
+| Include Radio in Search | Yes / No (large list, slower on low-memory receivers) | No |
 
 ### Logging
 | Setting | Values | Default |
@@ -225,8 +228,10 @@ Browse by Country      - TV channels by country
 Browse by Category     - TV channels by category
 Webcams by Country     - Live webcams by country
 Webcams by Category    - Live webcams by category
+Radio by Country       - Radio stations by country
+Radio by Category      - Radio stations by genre
 Favorites              - Your saved channels
-Search                 - Search across TV + webcams
+Search                 - Search across TV + webcams (radio optional)
 Settings               - Plugin configuration
 Check for Updates      - Check for plugin updates
 About                  - Plugin information
@@ -286,7 +291,8 @@ on a receiver this can take 10-60 seconds.
 
 ### Bouquet Export
 1. **Current list** (BLUE in a channel list): `userbouquet.tvgarden_<country or category>.tv`
-   (webcams: `userbouquet.tvgarden_webcams_<country or category>.tv`)
+   (webcams: `userbouquet.tvgarden_webcams_<country or category>.tv`,
+   radio: `userbouquet.tvgarden_radio_<country or category>.tv`)
 2. **Favorites** (BLUE in Favorites): `userbouquet.tvgarden_<prefix>_favorites.tv`
 3. **Whole database, single file**: `userbouquet.tvgarden_<prefix>_all_channels.tv`
 4. **Whole database, multi-file**:
@@ -341,7 +347,7 @@ If nothing happens at all, check that the receiver can reach GitHub
 
 ## 📁 Data Source
 
-Channel and webcam data comes from an external public dataset:
+Channel, webcam and radio data comes from an external public dataset:
 
 ➡ **https://github.com/OwnerPlugins/famelack-data**
 
@@ -353,6 +359,7 @@ tv/raw/countries/{code}.json       → TV channels by country
 tv/raw/categories/{id}.json        → TV channels by category
 tv/raw/categories/all.json         → all TV channels (search, database export)
 webcams/raw/...                    → same structure for webcams
+radio/raw/...                      → same structure for radio stations
 ```
 
 Each channel lists its streams under `sources` (`streams`, `youtube`, ...).
@@ -393,8 +400,9 @@ TVGarden/
 
 ### Features
 - **TV + Webcams** - unified search across both sources
+- **Radio** - added when *Include Radio in Search* is enabled in Settings
 - **Virtual keyboard** or **number keys**
-- Matches channel name, description, group and source (`tv` / `webcams`)
+- Matches channel name, description, group and source (`tv` / `webcams` / `radio`)
 - **Configurable limit** - 10 to 5000 results, or all (default: 500)
 - **Cache-aware** - uses cached data when available
 
@@ -488,6 +496,18 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 ---
 
+## ☕ Support the Project
+
+TV Garden is free and developed in spare time. If you use it and like it,
+please buy me a coffee. Every contribution helps to keep it updated:
+
+- **Ko-fi**: [https://ko-fi.com/lululla](https://ko-fi.com/lululla)
+- **PayPal**: [https://paypal.me/belfagor2005](https://paypal.me/belfagor2005)
+
+The same links are available as QR codes in the plugin. Thank you!
+
+---
+
 ## 📞 Support & Resources
 
 - **Fork**: [https://github.com/OwnerPlugins/TVGarden](https://github.com/OwnerPlugins/TVGarden)
@@ -495,4 +515,4 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 **Enjoy streaming with TV Garden!** 📺
 
-*Last Updated: 2026* | *Version: 3.0*
+*Last Updated: 2026* | *Version: 3.1*
