@@ -89,7 +89,8 @@ class CategoriesBrowser(BaseBrowser):
             "%s %s | by Lululla" % (title_label, PLUGIN_VERSION))
         self["status"] = StaticText(_("Loading categories..."))
         self["key_red"] = StaticText(_("Back"))
-        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
+        self["donate"] = StaticText(
+            _("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Select"))
         self["key_yellow"] = StaticText(_("Refresh"))
         self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions"], {

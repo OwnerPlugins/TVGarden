@@ -126,7 +126,8 @@ class SearchBrowser(BaseBrowser):
         self["menu"] = MenuList([])
         self["status"] = StaticText(_("Press GREEN for keyboard..."))
         self["key_red"] = StaticText(_("Back"))
-        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
+        self["donate"] = StaticText(
+            _("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Keyboard"))
         self["key_yellow"] = StaticText(_("Favorite"))
         self["key_blue"] = StaticText(_("Clear"))

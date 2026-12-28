@@ -169,7 +169,8 @@ class TVGardenSettings(ConfigListScreen, Screen):
             session=session,
             on_change=self.changedEntry)
         self["key_red"] = StaticText(_("Back"))
-        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
+        self["donate"] = StaticText(
+            _("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Save"))
         self['title'] = StaticText(
             "TV Garden %s | by Lululla" %

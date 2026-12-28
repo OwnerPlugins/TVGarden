@@ -143,7 +143,8 @@ class TVGardenMain(Screen):
 
         self["menu"] = MenuList(self.menu_items)
         self["key_red"] = StaticText(_("Exit"))
-        self["donate"] = StaticText(_("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
+        self["donate"] = StaticText(
+            _("TV Garden is free. If you like it, buy me a coffee: scan a QR code. Thank you!"))
         self["key_green"] = StaticText(_("Select"))
         self["key_yellow"] = StaticText(_("Refresh"))
         self["key_blue"] = StaticText(_("Settings"))
