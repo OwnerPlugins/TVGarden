@@ -34,5 +34,6 @@
     </widget>
     <widget source="session.VideoPicture" render="Pig" position="884,170" zPosition="20" size="365,208" backgroundColor="#ff000000" transparent="0" />
     <!-- Donation text -->
-  <widget source="donate" render="Label" position="756,392" size="493,86" font="Regular;21" halign="left" valign="center" foregroundColor="#ffff00" backgroundColor="#181b2e" transparent="1" zPosition="5" />
+  <eLabel position="756,388" size="493,90" cornerRadius="12" backgroundColor="#171a1c" foregroundColor="#171a1c" zPosition="5" />
+  <widget source="donate" render="Label" position="765,392" size="475,82" font="Regular;20" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#171a1c" transparent="0" zPosition="6" />
 </screen>
