@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version='3.1'
+version='3.2'
 echo "TVGarden Version: $version"
 echo "Streaming installer (no /tmp, no HDD, no external devices)"
 # command telnet =

@@ -1,6 +1,6 @@
 <screen name="TVGardenMain" position="center,center" size="1920,1080" title="TV Garden" backgroundColor="#ff000000" flags="wfNoBorder">
   <!-- Background image -->
-  <ePixmap name="" position="0,0" size="1920,1080" alphatest="blend" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/TVGarden/images/wqhd/background.png" scale="1" />
+  <ePixmap name="" position="0,0" size="1920,1080" alphatest="off" zPosition="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/TVGarden/images/wqhd/background_1920x1080.png" scale="1" />
   <!-- Button pixmaps -->
   <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/TVGarden/icons/redbutton.png" position="47,1038" size="210,6" alphatest="blend" transparent="1" />
   <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/TVGarden/icons/greenbutton.png" position="261,1038" size="210,6" alphatest="blend" transparent="1" />

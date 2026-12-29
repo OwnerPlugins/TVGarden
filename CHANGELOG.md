@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.2 (changes since v3.1)
+
+### Fixed
+- **Flickering on OpenPLi**: the backgrounds are opaque and already in the size of the screen, so the receiver no longer blends and scales them on every key press.
+
 ## v3.1 (changes since v3.0)
 
 ### Added
