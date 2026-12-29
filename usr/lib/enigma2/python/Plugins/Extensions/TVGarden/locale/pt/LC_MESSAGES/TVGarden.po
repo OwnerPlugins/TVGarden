@@ -347,7 +347,7 @@ msgid "Error: %s"
 msgstr "Erro: %s"
 
 msgid "Exit"
-msgstr "Saída"
+msgstr "Sair"
 
 msgid "Export"
 msgstr "Exportar"
@@ -570,13 +570,13 @@ msgid "Options for: %s"
 msgstr "Opções para: %s"
 
 msgid "Play"
-msgstr "Jogar"
+msgstr "Reproduzir"
 
 msgid "Play Channel"
 msgstr "Reproduzir canal"
 
 msgid "Player"
-msgstr "Jogador"
+msgstr "Leitor"
 
 msgid "Please restart Enigma2 manually."
 msgstr "Por favor reinicie o Enigma2 manualmente."
@@ -659,7 +659,7 @@ msgid "Resolving YouTube stream..."
 msgstr ""
 
 msgid "Save"
-msgstr "Salvar"
+msgstr "Guardar"
 
 msgid "Search"
 msgstr "Procurar"

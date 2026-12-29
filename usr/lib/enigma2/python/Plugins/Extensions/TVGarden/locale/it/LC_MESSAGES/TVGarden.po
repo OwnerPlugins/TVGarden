@@ -588,7 +588,7 @@ msgid "Play Channel"
 msgstr "Riproduci canale"
 
 msgid "Player"
-msgstr "Giocatore"
+msgstr "Lettore"
 
 msgid "Please restart Enigma2 manually."
 msgstr "Riavviare Enigma2 manualmente."
@@ -676,7 +676,7 @@ msgid "Save"
 msgstr "Salva"
 
 msgid "Search"
-msgstr "Ricerca"
+msgstr "Cerca"
 
 msgid "Search Channels"
 msgstr "Ricerca canali"

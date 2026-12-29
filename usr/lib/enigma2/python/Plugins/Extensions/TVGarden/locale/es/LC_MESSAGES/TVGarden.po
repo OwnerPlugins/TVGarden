@@ -260,7 +260,7 @@ msgid "Cleared %d favorites"
 msgstr "%d favoritos borrados"
 
 msgid "Close"
-msgstr "Cerca"
+msgstr "Cerrar"
 
 msgid "Connection Timeout"
 msgstr "Tiempo de espera de conexión"
@@ -347,7 +347,7 @@ msgid "Error: %s"
 msgstr ""
 
 msgid "Exit"
-msgstr "Salida"
+msgstr "Salir"
 
 msgid "Export"
 msgstr "Exportar"
@@ -570,13 +570,13 @@ msgid "Options for: %s"
 msgstr "Opciones para: %s"
 
 msgid "Play"
-msgstr "Jugar"
+msgstr "Reproducir"
 
 msgid "Play Channel"
 msgstr "Reproducir canal"
 
 msgid "Player"
-msgstr "Jugador"
+msgstr "Reproductor"
 
 msgid "Please restart Enigma2 manually."
 msgstr "Reinicie Enigma2 manualmente."
@@ -659,7 +659,7 @@ msgid "Resolving YouTube stream..."
 msgstr "Resolviendo la transmisión de YouTube..."
 
 msgid "Save"
-msgstr "Ahorrar"
+msgstr "Guardar"
 
 msgid "Search"
 msgstr "Buscar"

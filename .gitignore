@@ -170,3 +170,9 @@ dmypy.json
 !usr/lib/enigma2/python/Plugins/Extensions/TVGarden/locale/vi/LC_MESSAGES/TVGarden.mo
 !usr/lib/enigma2/python/Plugins/Extensions/TVGarden/locale/zh/LC_MESSAGES/TVGarden.po
 !usr/lib/enigma2/python/Plugins/Extensions/TVGarden/locale/zh/LC_MESSAGES/TVGarden.mo
+
+# Plugin files and hand-corrected translations: always in the repository
+!/usr/lib/
+!**/locale/overrides/
+!**/locale/overrides/*.po
+!**/locale/translate_config.json
