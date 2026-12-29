@@ -396,7 +396,7 @@ msgid "Exported"
 msgstr "রপ্তানি হয়েছে"
 
 msgid "Exported %d channels to '%s'"
-msgstr "'%s' এ %d চ্যানেল রপ্তানি করা হয়েছে"
+msgstr ""
 
 msgid "Exported %d channels to bouquet"
 msgstr "তোড়াতে %d চ্যানেল রপ্তানি করা হয়েছে"

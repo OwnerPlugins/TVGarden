@@ -1,0 +1,20 @@
+# Reviewed translations for "fr": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Exit"
+msgstr "Quitter"
+
+msgid "Play"
+msgstr "Lire"
+
+msgid "Player"
+msgstr "Lecteur"
+
+msgid "Save"
+msgstr "Enregistrer"

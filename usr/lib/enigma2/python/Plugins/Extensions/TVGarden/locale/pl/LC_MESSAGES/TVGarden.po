@@ -347,7 +347,7 @@ msgid "Error: %s"
 msgstr "Błąd: %s"
 
 msgid "Exit"
-msgstr "Wyjście"
+msgstr "Wyjdź"
 
 msgid "Export"
 msgstr "Eksport"

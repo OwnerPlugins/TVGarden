@@ -167,7 +167,7 @@ msgid "Auto"
 msgstr ""
 
 msgid "Back"
-msgstr "Dos"
+msgstr "Retour"
 
 msgid "Bottom"
 msgstr "Bas"
@@ -347,7 +347,7 @@ msgid "Error: %s"
 msgstr "Erreur : %s"
 
 msgid "Exit"
-msgstr "Sortie"
+msgstr "Quitter"
 
 msgid "Export"
 msgstr "Exporter"
@@ -570,13 +570,13 @@ msgid "Options for: %s"
 msgstr "Options pour : %s"
 
 msgid "Play"
-msgstr "Jouer"
+msgstr "Lire"
 
 msgid "Play Channel"
 msgstr "Lire la chaîne"
 
 msgid "Player"
-msgstr "Joueur"
+msgstr "Lecteur"
 
 msgid "Please restart Enigma2 manually."
 msgstr "Veuillez redémarrer Enigma2 manuellement."
@@ -659,7 +659,7 @@ msgid "Resolving YouTube stream..."
 msgstr "Résolution du flux YouTube..."
 
 msgid "Save"
-msgstr "Sauvegarder"
+msgstr "Enregistrer"
 
 msgid "Search"
 msgstr "Recherche"
