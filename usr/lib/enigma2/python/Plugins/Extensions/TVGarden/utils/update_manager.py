@@ -4,11 +4,14 @@
 TV Garden Plugin - Update Manager
 Centralized update functions using existing updater.py
 """
+from time import time
+
 from Screens.MessageBox import MessageBox
 
 from .updater import PluginUpdater
+from .config import get_config
 from ..helpers import log
-from .. import _
+from .. import _, PLUGIN_VERSION
 
 
 class UpdateManager:
@@ -69,7 +72,56 @@ class UpdateManager:
                          MessageBox.TYPE_ERROR)
 
     @staticmethod
-    def ask_to_update(session, status_label=None, updater=None):
+    def auto_check(screen):
+        """
+        Silent check when the plugin opens, at most once a day.
+        Nothing is shown without network or without a new version.
+        """
+        config = get_config()
+        if not config.get("notify_on_update", True):
+            return
+        passed = int(time()) - int(config.get("last_update_check", 0) or 0)
+        if 0 <= passed < 86400:
+            return
+
+        updater = PluginUpdater()
+
+        def checked(result):
+            if result is None:
+                return      # no network: try again at the next opening
+            if result:
+                UpdateManager._ask_when_visible(screen, updater)
+            else:
+                config.set("last_update_check", int(time()))
+
+        updater.check_update(checked)
+
+    @staticmethod
+    def _ask_when_visible(screen, updater, tries=0):
+        """Ask only while the main menu is in front, never over the player"""
+        if getattr(screen, "screen_closed", False):
+            return
+        if screen.session.current_dialog is screen and getattr(
+                screen, "execing", False):
+            get_config().set("last_update_check", int(time()))
+            UpdateManager.ask_to_update(
+                screen.session, screen["status"], updater, default=False)
+            return
+        if tries < 30:      # one minute, then at the next opening
+            from twisted.internet import reactor
+            reactor.callLater(
+                2,
+                UpdateManager._ask_when_visible,
+                screen,
+                updater,
+                tries + 1)
+
+    @staticmethod
+    def ask_to_update(
+            session,
+            status_label=None,
+            updater=None,
+            default=True):
         """Ask user if they want to update"""
         if updater is None:
             updater = PluginUpdater()
@@ -83,12 +135,19 @@ class UpdateManager:
             elif status_label:
                 status_label.setText(_("Update cancelled"))
 
-        message = _(
-            "A new version is available!\n\nUpdate now?\n\n(Recommended to backup first)")
+        if updater.latest_version:
+            message = _("New version %s available (installed: %s).") % (
+                updater.latest_version, PLUGIN_VERSION)
+        else:
+            message = _("Update available!")
+        if updater.latest_changelog:
+            message += "\n\n" + updater.latest_changelog[:400]
+        message += "\n\n" + _("Update now?")
         session.openWithCallback(update_confirmed,
                                  MessageBox,
                                  message,
-                                 MessageBox.TYPE_YESNO)
+                                 MessageBox.TYPE_YESNO,
+                                 default=default)
 
     @staticmethod
     def perform_update(session, status_label=None, updater=None):

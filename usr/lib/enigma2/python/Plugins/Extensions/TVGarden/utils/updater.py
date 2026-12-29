@@ -39,6 +39,8 @@ class PluginUpdater:
         self.current_version = PLUGIN_VERSION
         self.user_agent = USER_AGENT
         self.backup_path = None
+        self.latest_version = None
+        self.latest_changelog = ""
 
         # Create backup directory
         if not exists(self.BACKUP_DIR):
@@ -80,6 +82,8 @@ class PluginUpdater:
                 match = search(pattern, content)
                 if match:
                     version = match.group(1)
+                    self.latest_version = version
+                    self.latest_changelog = self._read_changelog(content)
                     log.info(
                         "Found version %s using pattern: %s" %
                         (version, pattern), module="Updater")
@@ -94,6 +98,14 @@ class PluginUpdater:
         except Exception as e:
             log.error("Error getting latest version: %s" % e, module="Updater")
             return None
+
+    @staticmethod
+    def _read_changelog(content):
+        """Text of the changelog='...' line of installer.sh (may be missing)"""
+        match = search(r"(?m)^changelog=(['\"])(.*?)\1\s*$", content)
+        if not match:
+            return ""
+        return match.group(2).replace("\\n", "\n").strip()
 
     def compare_versions(self, v1, v2):
         """Compare version strings"""

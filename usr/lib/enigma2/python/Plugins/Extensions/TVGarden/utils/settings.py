@@ -537,6 +537,10 @@ class TVGardenSettings(ConfigListScreen, Screen):
             default=self.config.get("log_to_file", True)
         )
 
+        self.cfg_notify_on_update = ConfigYesNo(
+            default=bool(self.config.get("notify_on_update", True))
+        )
+
         # ========= ACTIONS =========
         self.cfg_check_for_updates = ConfigSelection(
             choices=[("check", _("Press OK to check for updates"))],
@@ -692,6 +696,10 @@ class TVGardenSettings(ConfigListScreen, Screen):
         self.list.append(getConfigListEntry(section, NoSave(ConfigNothing())))
         self.list.append(
             getConfigListEntry(
+                _("Notify new versions"),
+                self.cfg_notify_on_update))
+        self.list.append(
+            getConfigListEntry(
                 _("Check for Updates"),
                 self.cfg_check_for_updates))
 
@@ -795,6 +803,10 @@ class TVGardenSettings(ConfigListScreen, Screen):
             config_data["log_level"] = self.cfg_log_level.value
         if hasattr(self, 'cfg_log_to_file'):
             config_data["log_to_file"] = self.cfg_log_to_file.value
+
+        # UPDATE SETTINGS
+        if hasattr(self, 'cfg_notify_on_update'):
+            config_data["notify_on_update"] = self.cfg_notify_on_update.value
 
         config = get_config()
 

@@ -164,6 +164,19 @@ class TVGardenMain(Screen):
         # No network access here: opening the menu must never block
         self.update_cache_status()
         self.onLayoutFinish.append(self.select_default_view)
+        # Runs in background: the popup appears only for a new version
+        self.screen_closed = False
+        self.onClose.append(self._mark_closed)
+        self.onLayoutFinish.append(self.auto_check_updates)
+
+    def _mark_closed(self):
+        self.screen_closed = True
+
+    def auto_check_updates(self):
+        try:
+            UpdateManager.auto_check(self)
+        except Exception as e:
+            log.error("Automatic update check: %s" % e, module="Main")
 
     def select_default_view(self):
         """Move the cursor on the 'Default View' chosen in settings"""

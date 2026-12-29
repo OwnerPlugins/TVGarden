@@ -296,7 +296,7 @@ class PluginConfig:
             'force_refresh_export', 'force_refresh_browsing',
             'export_enabled', 'log_to_file',
             'use_hardware_acceleration', 'memory_optimization',
-            'debug_mode',
+            'debug_mode', 'notify_on_update',
         ]
 
         for key in boolean_keys:
