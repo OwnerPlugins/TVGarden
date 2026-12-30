@@ -2,6 +2,11 @@
 # postrm script for TV Garden Plugin
 # This script runs AFTER package removal
 
+# An update removes the old package too: the folder then holds the new files
+case "$1" in
+    upgrade|failed-upgrade|abort-*|disappear) exit 0 ;;
+esac
+
 echo "=== TV Garden Plugin Post-Removal ==="
 
 TVGARDEN_DIR="/usr/lib/enigma2/python/Plugins/Extensions/TVGarden"
@@ -10,12 +15,9 @@ CACHE_DIR="/tmp/tvgarden_cache"
 
 echo "Cleaning up plugin directory..."
 if [ -d "$TVGARDEN_DIR" ]; then
-    if [ -z "$(ls -A "$TVGARDEN_DIR" 2>/dev/null)" ]; then
-        rmdir "$TVGARDEN_DIR" 2>/dev/null || true
-    else
-        echo "WARNING: $TVGARDEN_DIR not empty - may contain user data"
-        echo "         Manual cleanup may be required"
-    fi
+    # Only files made while running (__pycache__) are left here: the user's
+    # settings and favorites are in $CONFIG_DIR
+    rm -rf "$TVGARDEN_DIR"
 fi
 
 echo "Cleaning cache..."

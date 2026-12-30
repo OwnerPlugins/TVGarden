@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='3.3'
-changelog='- Popup when a new version is available'
+version='3.4'
+changelog='- Removing the plugin now removes its folder too'
 echo "TVGarden Version: $version"
 echo "Streaming installer (no /tmp, no HDD, no external devices)"
 # command telnet =
