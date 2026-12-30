@@ -10,7 +10,7 @@
   <br><br>
 
   <!-- Badge principali centrati -->
-  <a href="https://github.com/OwnerPlugins/TVGarden"><img src="https://img.shields.io/badge/Version-3.3-blue.svg" alt="Version"></a>
+  <a href="https://github.com/OwnerPlugins/TVGarden"><img src="https://img.shields.io/badge/Version-3.4-blue.svg" alt="Version"></a>
   <a href="https://www.enigma2.net"><img src="https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg" alt="Enigma2"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3%20only-blue.svg" alt="Python"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License"></a>
@@ -515,4 +515,4 @@ The same links are available as QR codes in the plugin. Thank you!
 
 **Enjoy streaming with TV Garden!** 📺
 
-*Last Updated: 2026* | *Version: 3.3*
+*Last Updated: 2026* | *Version: 3.4*
